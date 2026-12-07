@@ -1,0 +1,7 @@
+.env
+backend/config.env
+__pycache__/
+*.py[cod]
+/docker/postgres-data/
+/node_modules/
+weather-db-backup*.sql

@@ -1,0 +1,191 @@
+{
+  "source": "Open-Meteo Historical Weather API (ERA5 archive)",
+  "attribution": "Open-Meteo, CC BY 4.0",
+  "coordinates": {
+    "latitude": 16.0678,
+    "longitude": 108.2208
+  },
+  "period": {
+    "start": "2021-01-01",
+    "end": "2025-11-30"
+  },
+  "complete_daily_rows": 1795,
+  "dataset_sha256": "e1844b52daf57358b240f53f61d2642cd0bc823b69aede2730fd0e85d0c28218",
+  "split": "chronological 80/20; oldest rows train, newest rows test",
+  "models": {
+    "temperature": {
+      "window_days": 7,
+      "features_per_day": [
+        "temperature_2m_median",
+        "humidity_2m_median",
+        "dew_point_2m_median",
+        "soil_moisture_median",
+        "soil_temperature_median",
+        "surface_pressure_median",
+        "sunshine_duration_median"
+      ],
+      "train_samples": 1430,
+      "test_samples": 358,
+      "test_target_start": "2024-12-08",
+      "split_cutoff": "2024-12-07",
+      "mae_celsius": 0.7038070121774553,
+      "rmse_celsius": 0.9567958961182378,
+      "r2": 0.9209603240362443
+    },
+    "weather_type": {
+      "window_days": 10,
+      "features_per_day": [
+        "rain_sum",
+        "cloud_cover_mean",
+        "humidity_2m_mean",
+        "humidity_2m_min",
+        "humidity_2m_max",
+        "sunshine_duration_sum",
+        "temperature_2m_mean",
+        "temperature_2m_min",
+        "temperature_2m_max",
+        "surface_pressure_median",
+        "soil_moisture_mean",
+        "soil_temperature_mean"
+      ],
+      "labels": {
+        "0": "clear",
+        "1": "cloudy",
+        "2": "rain",
+        "3": "thunderstorm"
+      },
+      "train_samples": 1428,
+      "test_samples": 357,
+      "train_class_support": {
+        "clear": 9,
+        "cloudy": 296,
+        "rain": 1123,
+        "thunderstorm": 0
+      },
+      "test_class_support": {
+        "clear": 0,
+        "cloudy": 59,
+        "rain": 298,
+        "thunderstorm": 0
+      },
+      "trained_labels": {
+        "0": "clear",
+        "1": "cloudy",
+        "2": "rain"
+      },
+      "labels_not_observed_in_test": [
+        "clear",
+        "thunderstorm"
+      ],
+      "test_target_start": "2024-12-09",
+      "split_cutoff": "2024-12-08",
+      "accuracy": 0.8543417366946778,
+      "macro_precision_all_labels": 0.3919117647058824,
+      "macro_recall_all_labels": 0.29665282675463545,
+      "macro_f1_all_labels": 0.30857119287246326,
+      "macro_f1_test_supported_labels": 0.6171423857449265,
+      "weighted_f1": 0.818888452922829,
+      "confusion_matrix_labels": [
+        "clear",
+        "cloudy",
+        "rain",
+        "thunderstorm"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          47,
+          0
+        ],
+        [
+          0,
+          5,
+          293,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_report": {
+        "clear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "cloudy": {
+          "precision": 0.7058823529411765,
+          "recall": 0.2033898305084746,
+          "f1-score": 0.3157894736842105,
+          "support": 59.0
+        },
+        "rain": {
+          "precision": 0.861764705882353,
+          "recall": 0.9832214765100671,
+          "f1-score": 0.9184952978056427,
+          "support": 298.0
+        },
+        "thunderstorm": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "accuracy": 0.8543417366946778,
+        "macro avg": {
+          "precision": 0.3919117647058824,
+          "recall": 0.29665282675463545,
+          "f1-score": 0.30857119287246326,
+          "support": 357.0
+        },
+        "weighted avg": {
+          "precision": 0.8360026363486571,
+          "recall": 0.8543417366946778,
+          "f1-score": 0.818888452922829,
+          "support": 357.0
+        }
+      }
+    },
+    "clustering": {
+      "features": [
+        "temperature_2m_mean",
+        "temperature_2m_std",
+        "humidity_2m_mean",
+        "humidity_2m_std",
+        "cloud_cover_mean",
+        "cloud_cover_std",
+        "wind_speed_10m_mean",
+        "wind_gusts_10m_mean",
+        "surface_pressure_mean",
+        "surface_pressure_std",
+        "sunshine_duration_sum",
+        "rain_sum",
+        "soil_moisture_mean",
+        "soil_temperature_mean",
+        "dew_point_2m_mean"
+      ],
+      "clusters": {
+        "0": "Cluster 1",
+        "1": "Cluster 2",
+        "2": "Cluster 3",
+        "3": "Cluster 4",
+        "4": "Cluster 5"
+      },
+      "train_samples": 1436,
+      "test_samples": 359,
+      "silhouette_score": 0.17875132585938863
+    }
+  },
+  "generated_at_utc": "2026-12-06T12:05:12.575066+00:00"
+}

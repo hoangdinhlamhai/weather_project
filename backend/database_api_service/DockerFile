@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY backend/common /app/backend/common
+COPY backend/database_api_service /app/backend/database_api_service
+
+RUN pip install --no-cache-dir -r backend/database_api_service/requirements.txt
+
+# Giả sử trong api_service.py bạn có: app = FastAPI()
+CMD ["uvicorn", "backend.database_api_service.api_service:app", "--host", "0.0.0.0", "--port", "8000"]

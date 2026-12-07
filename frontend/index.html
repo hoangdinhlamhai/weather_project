@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e8dc" />
+    <meta
+      name="description"
+      content="Bảng theo dõi thời tiết Đà Nẵng: lịch sử, dự báo mô hình và nhóm khí hậu."
+    />
+    <title>Thời tiết Đà Nẵng — Weather Notes</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Weather Notes — trang chủ">
+          <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 23c4-5 7 5 12 0s8 5 14 0M11 29c3-3 6 3 10 0s7 3 11 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
+            <path d="M21 7v7m-3.5-3.5h7" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+          </svg>
+          <span>WEATHER<br />NOTES</span>
+        </a>
+        <div class="masthead-meta">
+          <span class="issue-label">FIELD LOG <span>—</span> CENTRAL VIETNAM</span>
+          <span class="connection-state" id="connection-state" data-state="loading">
+            <span class="state-dot" aria-hidden="true"></span>
+            <span id="connection-label">Đang kết nối</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> BẢN GHI KHÍ HẬU · 16.0678°N, 108.2208°E</p>
+            <h1 id="page-title">Thời tiết<br /><em>Đà Nẵng</em></h1>
+            <p class="hero-intro">Nhìn lại những đổi thay trên dải bờ biển miền Trung — từ số đo mỗi ngày đến dự báo của mô hình.</p>
+            <p class="last-updated" id="last-updated">Đang tải dữ liệu thời tiết…</p>
+          </div>
+
+          <div class="current-reading" aria-labelledby="current-heading">
+            <div class="reading-topline">
+              <span class="reading-kicker" id="current-heading">GHI NHẬN GẦN NHẤT</span>
+              <span class="sun-mark" aria-hidden="true">✳</span>
+            </div>
+            <p class="current-date" id="current-date">—</p>
+            <p class="current-temperature"><span id="current-temperature">—</span><span class="degree">°</span></p>
+            <p class="current-condition" id="current-condition">Đang chờ dữ liệu</p>
+            <div class="reading-divider"></div>
+            <dl class="reading-details">
+              <div><dt>Độ ẩm</dt><dd id="current-humidity">—</dd></div>
+              <div><dt>Lượng mưa (tổng)</dt><dd id="current-rain">—</dd></div>
+              <div><dt>Mây che phủ</dt><dd id="current-cloud">—</dd></div>
+            </dl>
+          </div>
+          <div class="hero-coordinate" aria-hidden="true">16°04′N<br />108°13′E</div>
+        </section>
+
+        <div class="section-rule" aria-hidden="true"><span>QUAN SÁT</span></div>
+
+        <section class="observations" aria-label="Quan sát thời tiết">
+          <div class="trend-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">NHIỆT ĐỘ · TRUNG VỊ</p>
+                <h2>Nhịp nhiệt trong ngày</h2>
+              </div>
+              <label class="period-control" for="period-select">
+                <span class="visually-hidden">Khoảng thời gian biểu đồ</span>
+                <select id="period-select" name="period">
+                  <option value="day">Theo ngày</option>
+                  <option value="week">Theo tuần</option>
+                  <option value="month">Theo tháng</option>
+                  <option value="year">Theo năm</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-note" id="trend-note">Nhiệt độ trung vị theo từng ngày đã ghi nhận.</p>
+            <div class="chart-wrap" id="chart-wrap">
+              <svg id="temperature-chart" viewBox="0 0 720 250" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="none">
+                <title id="chart-title">Biểu đồ nhiệt độ theo thời gian</title>
+                <desc id="chart-description">Đang tải dữ liệu nhiệt độ.</desc>
+                <g class="chart-grid" aria-hidden="true">
+                  <line x1="48" y1="35" x2="704" y2="35"></line>
+                  <line x1="48" y1="92" x2="704" y2="92"></line>
+                  <line x1="48" y1="149" x2="704" y2="149"></line>
+                  <line x1="48" y1="206" x2="704" y2="206"></line>
+                </g>
+                <g id="chart-y-labels" class="chart-labels" aria-hidden="true"></g>
+                <path id="chart-area" class="chart-area" d=""></path>
+                <path id="chart-line" class="chart-line" d=""></path>
+                <g id="chart-points"></g>
+                <g id="chart-x-labels" class="chart-labels" aria-hidden="true"></g>
+              </svg>
+              <div class="chart-overlay" id="chart-overlay" aria-live="polite">Đang tải lịch sử nhiệt độ…</div>
+            </div>
+            <div class="chart-legend"><span class="legend-line" aria-hidden="true"></span><span>Nhiệt độ trung vị</span><span class="legend-unit">°C</span></div>
+          </div>
+
+          <aside class="side-notes" aria-label="Dữ liệu mô hình và thông tin">
+            <section class="forecast-note" aria-labelledby="forecast-heading">
+              <p class="eyebrow">DỰ BÁO MÔ HÌNH</p>
+              <h2 id="forecast-heading">Ngày tiếp theo</h2>
+              <div class="forecast-value-row">
+                <p class="forecast-temperature" id="forecast-temperature">—<span>°</span></p>
+                <span class="forecast-icon" aria-hidden="true">↗</span>
+              </div>
+              <p class="forecast-condition" id="forecast-condition">Chưa có dự báo</p>
+              <p class="forecast-date" id="forecast-date">Mô hình cần đủ dữ liệu lịch sử.</p>
+              <p class="model-version" id="model-version"></p>
+              <div class="forecast-empty" id="forecast-empty">Dự báo sẽ xuất hiện sau khi hệ thống tổng hợp đủ các ngày quan sát liên tiếp.</div>
+            </section>
+
+            <section class="cluster-note" aria-labelledby="cluster-heading">
+              <div class="cluster-heading-row">
+                <div>
+                  <p class="eyebrow">PHÂN CỤM</p>
+                  <h2 id="cluster-heading">Dấu ấn thời tiết</h2>
+                </div>
+                <span class="cluster-count" id="cluster-count">—</span>
+              </div>
+              <p class="panel-note">Những ngày đã được nhóm theo đặc trưng khí hậu.</p>
+              <ul class="cluster-list" id="cluster-list" aria-live="polite">
+                <li class="list-placeholder">Đang tải các nhóm…</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="recent-section" aria-labelledby="recent-heading">
+          <div class="section-heading recent-heading-row">
+            <div>
+              <p class="eyebrow">SỔ QUAN SÁT</p>
+              <h2 id="recent-heading">Những ngày gần đây</h2>
+            </div>
+            <button class="refresh-button" id="refresh-button" type="button">
+              <span class="refresh-symbol" aria-hidden="true">↻</span> Làm mới dữ liệu
+            </button>
+          </div>
+          <div class="recent-table-wrap">
+            <table class="recent-table">
+              <thead>
+                <tr><th scope="col">Ngày</th><th scope="col">Nhiệt độ</th><th scope="col">Độ ẩm</th><th scope="col">Mưa</th><th scope="col">Gió</th></tr>
+              </thead>
+              <tbody id="recent-rows">
+                <tr><td colspan="5" class="table-state">Đang tải dữ liệu quan sát…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>WEATHER NOTES <span class="footer-separator">·</span> ĐÀ NẴNG</span>
+        <span>Dữ liệu quan sát và kết quả mô hình được hiển thị riêng biệt.</span>
+      </footer>
+    </div>
+    <div class="global-message" id="global-message" role="status" aria-live="polite"></div>
+  </body>
+</html>

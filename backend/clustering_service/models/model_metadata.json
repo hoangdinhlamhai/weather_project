@@ -1,0 +1,57 @@
+{
+  "version": "2021-01-01-2025-11-30-da-nang-v1",
+  "trained_at_utc": "2026-12-06T12:05:12.575066+00:00",
+  "training_source": "Open-Meteo Historical Weather API (ERA5 archive)",
+  "dataset_sha256": "e1844b52daf57358b240f53f61d2642cd0bc823b69aede2730fd0e85d0c28218",
+  "dataset_period": {
+    "start": "2021-01-01",
+    "end": "2025-11-30"
+  },
+  "scikit_learn": "1.7.2",
+  "features": [
+    "temperature_2m_mean",
+    "temperature_2m_std",
+    "humidity_2m_mean",
+    "humidity_2m_std",
+    "cloud_cover_mean",
+    "cloud_cover_std",
+    "wind_speed_10m_mean",
+    "wind_gusts_10m_mean",
+    "surface_pressure_mean",
+    "surface_pressure_std",
+    "sunshine_duration_sum",
+    "rain_sum",
+    "soil_moisture_mean",
+    "soil_temperature_mean",
+    "dew_point_2m_mean"
+  ],
+  "evaluation": {
+    "features": [
+      "temperature_2m_mean",
+      "temperature_2m_std",
+      "humidity_2m_mean",
+      "humidity_2m_std",
+      "cloud_cover_mean",
+      "cloud_cover_std",
+      "wind_speed_10m_mean",
+      "wind_gusts_10m_mean",
+      "surface_pressure_mean",
+      "surface_pressure_std",
+      "sunshine_duration_sum",
+      "rain_sum",
+      "soil_moisture_mean",
+      "soil_temperature_mean",
+      "dew_point_2m_mean"
+    ],
+    "clusters": {
+      "0": "Cluster 1",
+      "1": "Cluster 2",
+      "2": "Cluster 3",
+      "3": "Cluster 4",
+      "4": "Cluster 5"
+    },
+    "train_samples": 1436,
+    "test_samples": 359,
+    "silhouette_score": 0.17875132585938863
+  }
+}

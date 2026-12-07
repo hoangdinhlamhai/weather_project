@@ -1,0 +1,133 @@
+name: weather-project
+
+x-backend-env: &backend-env
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: ${DB_NAME:-weather_db}
+  DB_USER: ${DB_USER:-weather}
+  DB_PASSWORD: ${DB_PASSWORD:-weather_dev}
+  DB_CONNECT_TIMEOUT: ${DB_CONNECT_TIMEOUT:-5}
+  DB_CONNECT_RETRIES: ${DB_CONNECT_RETRIES:-3}
+  SCHEMA: weather
+
+x-backend-depends: &backend-depends
+  postgres:
+    condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-weather_db}
+      POSTGRES_USER: ${DB_USER:-weather}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-weather_dev}
+    ports:
+      - "5433:5432"
+    volumes:
+      - weather-postgres-data-v2:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    networks:
+      - weather-net
+
+  ingestion_service:
+    build:
+      context: .
+      dockerfile: backend/data_ingestion_service/DockerFile
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      DATA_MODE: ${DATA_MODE:-sample}
+    depends_on: *backend-depends
+    networks:
+      - weather-net
+
+  analysis_service:
+    build:
+      context: .
+      dockerfile: backend/data_analysis_service/DockerFile
+    restart: unless-stopped
+    environment: *backend-env
+    depends_on:
+      <<: *backend-depends
+      ingestion_service:
+        condition: service_started
+    networks:
+      - weather-net
+
+  clustering_service:
+    build:
+      context: .
+      dockerfile: backend/clustering_service/DockerFile
+    restart: unless-stopped
+    environment: *backend-env
+    depends_on:
+      <<: *backend-depends
+      analysis_service:
+        condition: service_started
+    networks:
+      - weather-net
+
+  prediction_service:
+    build:
+      context: .
+      dockerfile: backend/prediction_service/DockerFile
+    restart: unless-stopped
+    environment: *backend-env
+    depends_on:
+      <<: *backend-depends
+      analysis_service:
+        condition: service_started
+    networks:
+      - weather-net
+
+  api_service:
+    build:
+      context: .
+      dockerfile: backend/database_api_service/DockerFile
+    restart: unless-stopped
+    environment: *backend-env
+    depends_on: *backend-depends
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - weather-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/DockerFile
+    restart: unless-stopped
+    depends_on:
+      api_service:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - weather-net
+
+volumes:
+  weather-postgres-data-v2:
+    name: weather-postgres-data-v2
+
+networks:
+  weather-net:
+    driver: bridge

@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+# Tắt cache & giảm cảnh báo
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Copy common + ingestion service + config
+COPY backend/common /app/backend/common
+COPY backend/data_ingestion_service /app/backend/data_ingestion_service
+
+# Cài thư viện riêng cho ingestion
+RUN pip install --no-cache-dir -r backend/data_ingestion_service/requirements.txt
+
+CMD ["python", "backend/data_ingestion_service/ingestion_service.py"]
